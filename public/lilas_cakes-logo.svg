@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+
+  <circle id="fondo" cx="256" cy="256" r="256" fill="#1a110e" />
+
+
+  <g id="circulo" fill="none" stroke="#C5A26E" stroke-width="8" stroke-linecap="round">
+    <path d="M 153 398 A 175 175 0 1 1 359 398" />
+  </g>
+
+
+  <g id="pastel" fill="none" stroke="#C5A26E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M 182 260 C 142 270, 142 308, 256 308 C 370 308, 370 270, 330 260" />
+
+    <path d="M 186 250 A 74 18 0 0 0 326 250" stroke="#FFFFFF" stroke-width="6" />
+
+    <path d="M 182 196 L 182 276 A 74 20 0 0 0 330 276 L 330 196" />
+
+    <ellipse cx="256" cy="196" rx="74" ry="20" fill="#1a110e" />
+
+    <path d="M 182 224 C 188 224, 193 221, 200 221 C 212 221, 216 240, 228 240 C 240 240, 244 229, 256 229 C 268 229, 272 240, 284 240 C 296 240, 300 221, 312 221 C 319 221, 324 224, 330 224" />
+  </g>
+
+
+  <g id="flor" transform="translate(256, 178)">
+    <g fill="#D4B2DC" stroke="#1a110e" stroke-width="2">
+      <ellipse cx="0" cy="-16" rx="10" ry="16" transform="rotate(0)" />
+      <ellipse cx="0" cy="-16" rx="10" ry="16" transform="rotate(72)" />
+      <ellipse cx="0" cy="-16" rx="10" ry="16" transform="rotate(144)" />
+      <ellipse cx="0" cy="-16" rx="10" ry="16" transform="rotate(216)" />
+      <ellipse cx="0" cy="-16" rx="10" ry="16" transform="rotate(288)" />
+    </g>
+    <circle cx="0" cy="0" r="6" fill="#1a110e" />
+  </g>
+
+
+  <g id="llama">
+    <path d="M 256 106 C 244 123 245 138 256 144 C 267 138 268 123 256 106 Z" fill="#C5A26E" />
+    <path d="M 256 130 C 252 135 252 141 256 144 C 260 141 260 135 256 130 Z" fill="#1a110e" />
+  </g>
+
+
+  <text id="texto" x="256" y="424" text-anchor="middle" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="114" font-weight="500" letter-spacing="4" fill="#FFFFFF">LC</text>
+</svg>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
@@ -15,12 +16,24 @@ export default async function Footer() {
 
           {/* Marca */}
           <div className="lg:pr-10">
-            <p className="font-serif text-3xl tracking-wide text-foreground">
-              {siteConfig.name}
-            </p>
-            <p className="mt-2 text-[7px] uppercase tracking-[0.42em] text-primary">
-              {brand("tagline")}
-            </p>
+            <div className="flex items-start gap-3">
+              <Image
+                src="/lilas_cakes-logo.svg"
+                alt=""
+                width={512}
+                height={512}
+                unoptimized
+                className="h-12 w-12 shrink-0 sm:h-14 sm:w-14"
+              />
+              <div className="min-w-0">
+                <p className="font-serif text-3xl tracking-wide text-foreground">
+                  {siteConfig.name}
+                </p>
+                <p className="mt-1 text-[7px] uppercase tracking-[0.42em] text-primary">
+                  {brand("tagline")}
+                </p>
+              </div>
+            </div>
             <p className="mt-5 max-w-xs text-xs font-light leading-relaxed text-foreground/60">
               {t("description")}
             </p>

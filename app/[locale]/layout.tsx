@@ -11,6 +11,7 @@ import "../globals.css";
 import { siteConfig } from "@/config/site";
 import Header from "@/components/ui/header";
 import Footer from "@/components/ui/footer";
+import Toaster from "@/components/ui/toaster";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -30,7 +31,8 @@ const jsonLd = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  image: siteConfig.ogImage,
+  logo: new URL("/lilas_cakes-logo.svg", siteConfig.url).toString(),
+  image: new URL(siteConfig.ogImage, siteConfig.url).toString(),
   email: siteConfig.email,
   telephone: siteConfig.whatsapp,
   address: {
@@ -156,6 +158,7 @@ export default async function LocaleLayout({
             {children}
             <Footer />
           </NextIntlClientProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

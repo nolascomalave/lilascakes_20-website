@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
@@ -15,17 +16,31 @@ export default async function Header() {
       <div className="mx-auto max-w-[1500px] px-6 lg:px-10">
 
         {/* Escritorio */}
-        <div className="hidden items-center py-5 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
-          <Link href="/" className="justify-self-start">
-            <span className="block font-serif text-2xl leading-none tracking-wide text-foreground">
-              {siteConfig.name}
-            </span>
-            <span className="mt-1.5 block text-[7px] uppercase tracking-[0.42em] text-primary">
-              {brand("tagline")}
+        <div className="hidden items-center py-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+          <Link
+            href="/"
+            className="flex min-w-0 items-center gap-3 justify-self-start"
+          >
+            <Image
+              src="/lilas_cakes-logo.svg"
+              alt=""
+              width={512}
+              height={512}
+              priority
+              unoptimized
+              className="h-12 w-12 shrink-0 lg:h-14 lg:w-14"
+            />
+            <span className="min-w-0">
+              <span className="block truncate whitespace-nowrap font-serif text-2xl leading-none tracking-wide text-foreground">
+                {siteConfig.name}
+              </span>
+              <span className="mt-1.5 hidden text-[7px] uppercase tracking-[0.42em] text-primary xl:block">
+                {brand("tagline")}
+              </span>
             </span>
           </Link>
 
-          <nav className="flex items-center gap-9 text-[9px] font-medium uppercase tracking-[0.34em] text-foreground/60">
+          <nav className="flex items-center gap-6 text-[9px] font-medium uppercase tracking-[0.34em] text-foreground/60 xl:gap-9">
             <Link href="/" className="text-foreground transition hover:text-primary">
               {t("home")}
             </Link>
@@ -47,25 +62,39 @@ export default async function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-primary px-5 py-2.5 text-[8px] font-medium uppercase tracking-[0.32em] text-foreground transition hover:bg-primary hover:text-background"
+              className="hidden border border-primary px-5 py-2.5 text-[8px] font-medium uppercase tracking-[0.32em] text-foreground transition hover:bg-primary hover:text-background lg:inline-flex"
             >
               {t("whatsapp")}
             </a>
           </div>
         </div>
 
-        {/* Móvil */}
-        <div className="md:hidden">
-          <div className="flex items-center justify-between py-4">
-            <Link href="/">
-              <span className="block font-serif text-xl leading-none tracking-wide text-foreground">
-                {siteConfig.name}
-              </span>
-              <span className="mt-1 block text-[7px] uppercase tracking-[0.36em] text-primary">
-                {brand("tagline")}
+        {/* Móvil y tablet */}
+        <div className="lg:hidden">
+          <div className="flex items-center justify-between gap-3 py-4">
+            <Link
+              href="/"
+              className="flex min-w-0 flex-1 items-center gap-2.5"
+            >
+              <Image
+                src="/lilas_cakes-logo.svg"
+                alt=""
+                width={512}
+                height={512}
+                priority
+                unoptimized
+                className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+              />
+              <span className="min-w-0">
+                <span className="block truncate font-serif text-lg leading-none tracking-wide text-foreground sm:text-xl">
+                  {siteConfig.name}
+                </span>
+                <span className="mt-1 hidden truncate text-[7px] uppercase tracking-[0.36em] text-primary sm:block">
+                  {brand("tagline")}
+                </span>
               </span>
             </Link>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <LanguageSwitcher />
               <ThemeToggle />
             </div>
@@ -88,7 +117,7 @@ export default async function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto shrink-0 border border-primary px-3 py-1.5 text-foreground"
+              className="ml-auto hidden shrink-0 border border-primary px-3 py-1.5 text-foreground sm:inline-flex"
             >
               {t("whatsapp")}
             </a>

@@ -51,11 +51,17 @@
     "message": "Mensaje",
     "messagePlaceholder": "Cuéntanos qué necesitas...",
     "submit": "Enviar mensaje",
-    "note": "Al enviar, se abrirá tu aplicación de correo con el mensaje preparado.",
+    "note": "Enviaremos tu mensaje directamente a nuestro correo.",
     "privacy": "Usaremos tus datos únicamente para responder a tu mensaje.",
     "privacyConsent": "He leído y acepto la <link>política de privacidad</link>.",
-    "consentLine": "Consentimiento de privacidad: aceptado.",
-    "success": "Hemos preparado tu mensaje. Si no se abre el correo, escríbenos a {email}.",
+    "nameError": "Escribe tu nombre (mínimo 2 caracteres).",
+    "emailError": "Escribe un correo electrónico válido.",
+    "messageError": "El mensaje debe tener al menos 10 caracteres.",
+    "consentError": "Debes aceptar la política de privacidad.",
+    "validationError": "Revisa los campos marcados.",
+    "submitting": "Enviando...",
+    "success": "Mensaje enviado. Te responderemos lo antes posible.",
+    "error": "No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.",
     "whatsappCta": "Escríbenos por WhatsApp",
     "instagramCta": "Síguenos en Instagram",
     "emailCta": "Escríbenos por correo",
@@ -83,7 +89,7 @@
           },
           {
             "type": "p",
-            "text": "Puedes contactarnos en hola@lilas-cakes.com o por WhatsApp al +58 412-1485886. También estamos en Instagram como @lilascakes.20."
+            "text": "Puedes contactarnos en lilamalave@gmail.com o por WhatsApp al +58 412-1485886. También estamos en Instagram como @lilascakes.20."
           },
           {
             "type": "p",
@@ -130,11 +136,11 @@
           },
           {
             "type": "p",
-            "text": "Destinatarios: no vendemos tus datos. Podemos compartirlos con el proveedor de alojamiento y de correo electrónico que presta el servicio, y con WhatsApp/Meta o Instagram cuando eliges contactarnos por esas plataformas. Algunos proveedores pueden estar fuera de Venezuela; en ese caso se aplican sus garantías contractuales y políticas de privacidad."
+            "text": "Destinatarios: no vendemos tus datos. Podemos compartirlos con el proveedor de alojamiento, con el proveedor de gestión de formularios y envío de correo (Web3Forms) y con WhatsApp/Meta o Instagram cuando eliges contactarnos por esas plataformas. Algunos proveedores pueden estar fuera de Venezuela; en ese caso se aplican sus garantías contractuales y políticas de privacidad."
           },
           {
             "type": "p",
-            "text": "Derechos: puedes solicitar el acceso, la rectificación, la eliminación, la oposición, la limitación o la portabilidad de tus datos, así como retirar tu consentimiento, escribiendo a hola@lilas-cakes.com. Responderemos en un plazo razonable. También puedes acudir a la autoridad competente en materia de protección de datos de tu país."
+            "text": "Derechos: puedes solicitar el acceso, la rectificación, la eliminación, la oposición, la limitación o la portabilidad de tus datos, así como retirar tu consentimiento, escribiendo a lilamalave@gmail.com. Responderemos en un plazo razonable. También puedes acudir a la autoridad competente en materia de protección de datos de tu país."
           },
           {
             "type": "p",
@@ -270,7 +276,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Para cualquier duda sobre este documento o sobre tus datos, escríbenos a hola@lilas-cakes.com o por WhatsApp al +58 412-1485886."
+            "text": "Para cualquier duda sobre este documento o sobre tus datos, escríbenos a lilamalave@gmail.com o por WhatsApp al +58 412-1485886."
           },
           {
             "type": "p",

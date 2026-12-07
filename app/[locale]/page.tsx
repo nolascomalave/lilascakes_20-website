@@ -36,7 +36,7 @@ export default async function Home({ params }: Props) {
               {tHome("eyebrow")}
             </p>
 
-            <h1 className="mt-8 font-serif text-[3.4rem] uppercase leading-[0.94] tracking-tight text-foreground sm:text-7xl lg:text-[5.4rem]">
+            <h1 className="mt-8 text-pretty font-serif text-[clamp(2.5rem,12.3vw,3rem)] uppercase leading-[0.94] tracking-tight text-foreground sm:text-7xl lg:text-[clamp(3.4rem,5.8vw,5.4rem)]">
               {tHome("titleLine")}
               <br />
               <em className="italic text-primary">{tHome("titleAccent")}</em>
@@ -73,7 +73,7 @@ export default async function Home({ params }: Props) {
           {/* Imagen edge-to-edge */}
           <div className="relative min-h-[65vh] overflow-hidden lg:min-h-full">
             <Image
-              src={siteConfig.heroImage}
+              src="/hero.jpeg"
               alt=""
               fill
               priority
