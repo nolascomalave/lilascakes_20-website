@@ -144,8 +144,9 @@ También puedes revertir el commit en Git y volver a desplegar.
 - No guardes la access key en el repositorio. En local va en `.env.local`;
   en producción, en las variables de Netlify.
 - `.env.local` y `.netlify` están ignorados por Git.
-- El hero pesa 2.5 MB; Netlify Image CDN lo optimiza, pero conviene reducirlo
-  si se quiere cuidar el ancho de banda del plan Free.
+- El hero publicado es `public/hero.webp` (~200 KB). Los originales
+  `hero-original.jpeg` y `og-original.jpeg` están en `docs/assets/` y no se
+  incluyen en el deploy.
 - El middleware de idioma (`proxy.ts`) corre en Netlify Edge Functions. No
   usa filesystem ni addons nativos, así que entra dentro de las limitaciones
   documentadas por Netlify para Node Middleware.

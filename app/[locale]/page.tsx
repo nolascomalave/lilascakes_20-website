@@ -73,7 +73,7 @@ export default async function Home({ params }: Props) {
           {/* Imagen edge-to-edge */}
           <div className="relative min-h-[65vh] overflow-hidden lg:min-h-full">
             <Image
-              src="/hero.jpeg"
+              src="/hero.webp"
               alt=""
               fill
               priority
