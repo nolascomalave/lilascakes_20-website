@@ -116,7 +116,7 @@ export default async function Home({ params }: Props) {
               </p>
 
               <p className="mt-8 font-serif text-lg italic text-primary">
-                {tPhilosophy("signature")}
+                {tPhilosophy("signature", { shortName: siteConfig.shortName })}
               </p>
             </div>
 

@@ -1,8 +1,10 @@
 export const siteConfig = {
   name: "Lila's Cakes",
-  tagline: "Pastelería artesanal",
+  legalName: "Lila Rosa Malavé Rojas",
+  shortName: "Lila Malavé",
+  tagline: "Repostería artesanal",
   description:
-    "Pastelería artesanal en Turmero, Estado Aragua. Repostería fresca horneada cada día.",
+    "Repostería artesanal en Turmero, Estado Aragua. Postres frescos horneados cada día.",
   email: "lilamalave@gmail.com",
   // WhatsApp del cliente (formato internacional, sin espacios)
   whatsapp: "+584121485886",

@@ -122,6 +122,13 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages({ locale });
+  // La página legal y la firma de filosofía se renderizan en el servidor.
+  // No enviamos esos namespaces al cliente ni exponemos sus placeholders.
+  const clientMessages = Object.fromEntries(
+    Object.entries(messages).filter(
+      ([namespace]) => namespace !== "legal" && namespace !== "philosophy",
+    ),
+  );
   const tA11y = await getTranslations({ locale, namespace: "a11y" });
 
   return (
@@ -153,7 +160,7 @@ export default async function LocaleLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NextIntlClientProvider locale={locale} messages={messages}>
+          <NextIntlClientProvider locale={locale} messages={clientMessages}>
             <Header />
             {children}
             <Footer />

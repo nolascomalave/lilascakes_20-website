@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 type LegalBlock =
@@ -35,9 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     robots: {
-      // Temporal: el documento aún es un borrador visible. Quitar cuando
-      // el abogado apruebe el texto definitivo y actualizar el sitemap.
-      index: false,
+      index: true,
       follow: true,
     },
   };
@@ -49,6 +48,11 @@ export default async function LegalPage({ params }: Props) {
 
   const t = await getTranslations({ locale, namespace: "legal" });
   const sections = t.raw("sections") as LegalSection[];
+  const interpolate = (text: string) =>
+    text
+      .replaceAll("{email}", siteConfig.email)
+      .replaceAll("{legalName}", siteConfig.legalName)
+      .replaceAll("{shortName}", siteConfig.shortName);
 
   return (
     <main id="top" className="flex-1">
@@ -63,13 +67,6 @@ export default async function LegalPage({ params }: Props) {
           <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-foreground/60">
             {t("updated")}
           </p>
-
-          {/* <aside
-            role="note"
-            className="mt-8 border border-line/50 bg-surface/30 p-5 text-[13px] font-light leading-relaxed text-foreground/70"
-          >
-            {t("draftNotice")}
-          </aside> */}
 
           <p className="mt-8 text-sm font-light leading-relaxed text-foreground/70">
             {t("intro")}
@@ -113,7 +110,7 @@ export default async function LegalPage({ params }: Props) {
                       key={index}
                       className="text-sm font-light leading-relaxed text-foreground/70"
                     >
-                      {block.text}
+                      {interpolate(block.text)}
                     </p>
                   ) : (
                     <ul
@@ -121,7 +118,7 @@ export default async function LegalPage({ params }: Props) {
                       className="list-disc space-y-2 pl-5 text-sm font-light leading-relaxed text-foreground/70"
                     >
                       {block.items.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>{interpolate(item)}</li>
                       ))}
                     </ul>
                   ),

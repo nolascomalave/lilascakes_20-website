@@ -13,29 +13,29 @@
     "skipToContent": "Skip to content"
   },
   "meta": {
-    "title": "Lila's Cakes — Artisan Patisserie in Turmero, Aragua",
-    "description": "Artisan patisserie in Turmero, Aragua State. Cakes, desserts and custom orders. Contact us via WhatsApp or email.",
+    "title": "Lila's Cakes — Artisan Pastry in Turmero, Aragua",
+    "description": "Artisan pastry in Turmero, Aragua State. Cakes, desserts and custom orders. Contact us via WhatsApp or email.",
     "imageAlt": "Lila's Cakes artisan chocolate cake"
   },
   "home": {
     "eyebrow": "Maison de pâtisserie · Turmero",
     "titleLine": "The art of",
     "titleAccent": "pâtisserie",
-    "description": "High-end author patisserie. Single-origin chocolate, seasonal fruit and a sense of occasion that turns every dessert into a jewel.",
+    "description": "High-end signature pastry. Single-origin chocolate, seasonal fruit and a sense of occasion that turns every dessert into a jewel.",
     "primaryCta": "Chat on WhatsApp",
     "secondaryCta": "Our philosophy"
   },
   "philosophy": {
     "eyebrow": "Our philosophy",
     "quote": "Perfection lies in the details",
-    "body": "We choose every ingredient as if it were the last time we would ever bake. No preservatives, no rush, small batches: the only way we know to make high patisserie.",
-    "signature": "— Lila, founder"
+    "body": "We choose every ingredient as if it were the last time we would ever bake. No preservatives, no rush, small batches: the only way we know to make fine pastry.",
+    "signature": "— {shortName}, founder"
   },
   "instagram": {
     "eyebrow": "@lilascakes.20",
     "titleStart": "Share the",
     "titleAccent": "moment",
-    "subtitle": "The day-to-day life of the workshop, in pictures.",
+    "subtitle": "The day-to-day life of our kitchen, in pictures.",
     "follow": "Follow us on Instagram",
     "imageAlt": "Lila's Cakes Instagram post",
     "viewPost": "View post on Instagram"
@@ -73,8 +73,7 @@
     "title": "Legal notice and privacy",
     "metaTitle": "Legal notice and privacy",
     "metaDescription": "Legal notice, privacy policy, cookies and terms of use for Lila's Cakes in Turmero, Aragua State.",
-    "updated": "Last updated: November 24, 2026",
-    "draftNotice": "Test version. This document is an informational template and does not constitute legal advice. Its final content must be reviewed by a qualified attorney before publication.",
+    "updated": "Last updated: December 8, 2026",
     "intro": "This page brings together the legal notice, privacy policy, cookie information and terms of use for the Lila's Cakes website. By browsing the site or using the contact form, you accept the practices described in this document.",
     "tocTitle": "Contents",
     "backHome": "Back to home",
@@ -85,15 +84,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "This website is operated by Lila's Cakes, trade name of [legal entity pending], with tax ID (RIF) [pending], domiciled in Turmero, Aragua State, Venezuela."
+            "text": "This website is operated by Lila's Cakes, trade name of {legalName}, a natural person, domiciled in Turmero, Aragua State, Venezuela."
           },
           {
             "type": "p",
-            "text": "You can contact us at lilamalave@gmail.com or via WhatsApp at +58 412-1485886. You can also find us on Instagram as @lilascakes.20."
+            "text": "You can contact us at {email} or via WhatsApp at +58 412-1485886. You can also find us on Instagram as @lilascakes.20."
           },
           {
             "type": "p",
-            "text": "The site is informational and presents our artisan patisserie activity. It is not an online store and does not by itself formalise the purchase of products."
+            "text": "The site is informational and presents our artisan pastry-making activity. It is not an online store and does not by itself formalise the purchase of products."
           }
         ]
       },
@@ -103,7 +102,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The controller of your data is Lila's Cakes, using the contact details in the legal notice."
+            "text": "The controller of your data is {legalName}, operating under the trade name Lila's Cakes, using the contact details in the legal notice."
           },
           {
             "type": "p",
@@ -140,7 +139,7 @@
           },
           {
             "type": "p",
-            "text": "Rights: you may request access, rectification, erasure, objection, restriction or portability of your data, and withdraw your consent, by writing to lilamalave@gmail.com. We will respond within a reasonable period. You may also contact the competent data protection authority in your country."
+            "text": "Rights: you may request access, rectification, erasure, objection, restriction or portability of your data, and withdraw your consent, by writing to {email}. We will respond within a reasonable period. You may also go to the courts or the competent authority in your country."
           },
           {
             "type": "p",
@@ -193,6 +192,14 @@
           {
             "type": "p",
             "text": "Information about products, ingredients, availability and opening hours is indicative. Orders are arranged via WhatsApp or email, subject to confirmation, availability and agreed terms."
+          },
+          {
+            "type": "p",
+            "text": "Prices, availability, delivery or pickup and lead times are informed and agreed before confirming an order."
+          },
+          {
+            "type": "p",
+            "text": "Products are made in a home kitchen. If you have an allergy or intolerance, please check with us before ordering. We cannot guarantee the absence of trace allergens."
           },
           {
             "type": "p",
@@ -276,7 +283,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "For any questions about this document or your data, write to lilamalave@gmail.com or via WhatsApp at +58 412-1485886."
+            "text": "For any questions about this document or your data, write to {email} or via WhatsApp at +58 412-1485886."
           },
           {
             "type": "p",
@@ -288,7 +295,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "description": "Contemporary high patisserie, made in small batches in our workshop in Turmero.",
+    "description": "Contemporary fine pastry, made in small batches in our kitchen in Turmero.",
     "exploreTitle": "Explore",
     "exploreHome": "Home",
     "explorePhilosophy": "Philosophy",

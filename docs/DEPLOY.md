@@ -78,21 +78,26 @@ bloquea el dominio:
 3. El formulario y las validaciones no cambian: solo se reemplaza la función
    `sendContactMessage`.
 
-## 5. Cerrar la página legal
+## 5. Página legal
 
-`/legal` y `/en/legal` están en `noindex` y fuera del sitemap para no indexar
-el aviso de “Versión de prueba”.
+La página legal es oficial e indexable. Se revisó internamente con base en la
+normativa venezolana aplicable; no sustituye asesoría legal. Cuando haya
+abogado, se revisa y se ajusta si hace falta.
 
-Antes de publicarla definitivamente:
+- Titular: `siteConfig.legalName`, persona natural; sin RIF.
+- Nombre corto: `siteConfig.shortName`, usado en la firma de filosofía.
+- Correo: `siteConfig.email`; los mensajes usan `{email}` y la página legal lo
+  interpola.
+- Nombres: `{legalName}` y `{shortName}` en los mensajes; solo existen en
+  `siteConfig`.
+- `/legal` y `/en/legal` están incluidas en `app/sitemap.ts` y no llevan
+  `noindex`.
+- La fecha de actualización está en `messages/*.json` (`legal.updated`).
 
-1. Rellena `[razón social pendiente]` y `[pendiente]` (RIF) en
-   `messages/es.json` y `messages/en.json`.
-2. Revisa el texto con un abogado.
-3. Elimina `draftNotice` de ambos idiomas.
-4. Actualiza la fecha de `updated`.
-5. En `app/[locale]/legal/page.tsx`, cambia `index: false` por `index: true`.
-6. Vuelve a añadir `/legal` y `/en/legal` en `app/sitemap.ts`.
-7. Haz commit/push y espera el redeploy.
+Pendiente fuera del sitio:
+
+- Permiso sanitario artesanal del SACS y RIF para la actividad, si corresponde.
+- Revisión futura por un abogado.
 
 ## 6. Plan Free de Netlify
 
@@ -122,7 +127,7 @@ tráfico.
 - [ ] `/sitemap.xml`, `/robots.txt` y canonical usan
       `https://lilascakes.netlify.app`.
 - [ ] Open Graph usa `https://lilascakes.netlify.app/og-1200x630.jpeg`.
-- [ ] `/legal` y `/en/legal` siguen en `noindex` hasta la revisión.
+- [ ] `/legal` y `/en/legal` están indexables y en el sitemap.
 - [ ] Lighthouse sin regresiones.
 
 Cabeceras de seguridad (se aplican desde `next.config.ts`):

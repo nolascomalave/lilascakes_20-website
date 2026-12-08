@@ -13,7 +13,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    // La página legal está en noindex temporal hasta la revisión del abogado.
-    // Al aprobarla, añadir /legal y /en/legal con priority 0.4.
+    {
+      url: `${siteConfig.url}/legal`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${siteConfig.url}/en/legal`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 }

@@ -13,7 +13,7 @@
     "skipToContent": "Saltar al contenido"
   },
   "meta": {
-    "title": "Lila's Cakes — Pastelería artesanal en Turmero, Aragua",
+    "title": "Lila's Cakes — Repostería artesanal en Turmero, Aragua",
     "description": "Repostería artesanal en Turmero, Estado Aragua. Tartas, postres y encargos personalizados. Contáctanos por WhatsApp o correo.",
     "imageAlt": "Tarta de chocolate artesanal de Lila's Cakes"
   },
@@ -21,21 +21,21 @@
     "eyebrow": "Maison de pâtisserie · Turmero",
     "titleLine": "El arte de la",
     "titleAccent": "repostería",
-    "description": "Alta pastelería de autor. Chocolate de origen, fruta de temporada y una puesta en escena que convierte cada postre en una joya.",
+    "description": "Alta repostería de autor. Chocolate de origen, fruta de temporada y una puesta en escena que convierte cada postre en una joya.",
     "primaryCta": "Hablemos por WhatsApp",
     "secondaryCta": "Nuestra filosofía"
   },
   "philosophy": {
     "eyebrow": "Nuestra filosofía",
     "quote": "La perfección está en los detalles",
-    "body": "Seleccionamos cada ingrediente como si fuera la última vez que vamos a hornear. Sin conservantes, sin prisas y en pequeñas tandas: la única forma que conocemos de hacer alta pastelería.",
-    "signature": "— Lila, fundadora"
+    "body": "Seleccionamos cada ingrediente como si fuera la última vez que vamos a hornear. Sin conservantes, sin prisas y en pequeñas tandas: la única forma que conocemos de hacer alta repostería.",
+    "signature": "— {shortName}, fundadora"
   },
   "instagram": {
     "eyebrow": "@lilascakes.20",
     "titleStart": "Comparte el",
     "titleAccent": "momento",
-    "subtitle": "El día a día del obrador, en imágenes.",
+    "subtitle": "El día a día de nuestra cocina, en imágenes.",
     "follow": "Síguenos en Instagram",
     "imageAlt": "Publicación de Instagram de Lila's Cakes",
     "viewPost": "Ver publicación en Instagram"
@@ -73,8 +73,7 @@
     "title": "Aviso legal y privacidad",
     "metaTitle": "Aviso legal y privacidad",
     "metaDescription": "Aviso legal, política de privacidad, cookies y condiciones de uso de Lila's Cakes en Turmero, Estado Aragua.",
-    "updated": "Última actualización: 24 de noviembre de 2026",
-    "draftNotice": "Versión de prueba. Este documento es una plantilla informativa y no constituye asesoría legal. Su contenido definitivo debe ser revisado por un abogado cualificado antes de su publicación.",
+    "updated": "Última actualización: 8 de diciembre de 2026",
     "intro": "Esta página reúne el aviso legal, la política de privacidad, la información sobre cookies y las condiciones de uso del sitio web de Lila's Cakes. Al navegar por el sitio o utilizar el formulario de contacto, aceptas las prácticas descritas en este documento.",
     "tocTitle": "Contenido",
     "backHome": "Volver al inicio",
@@ -85,15 +84,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Este sitio web es operado por Lila's Cakes, nombre comercial de [razón social pendiente], con RIF [pendiente] y domicilio en Turmero, Estado Aragua, Venezuela."
+            "text": "Este sitio web es operado por Lila's Cakes, nombre comercial de {legalName}, persona natural, con domicilio en Turmero, Estado Aragua, Venezuela."
           },
           {
             "type": "p",
-            "text": "Puedes contactarnos en lilamalave@gmail.com o por WhatsApp al +58 412-1485886. También estamos en Instagram como @lilascakes.20."
+            "text": "Puedes contactarnos en {email} o por WhatsApp al +58 412-1485886. También estamos en Instagram como @lilascakes.20."
           },
           {
             "type": "p",
-            "text": "El sitio tiene carácter informativo y presenta la actividad de pastelería artesanal. No constituye una tienda online ni formaliza por sí mismo la compra de productos."
+            "text": "El sitio tiene carácter informativo y presenta la actividad de repostería artesanal. No constituye una tienda online ni formaliza por sí mismo la compra de productos."
           }
         ]
       },
@@ -103,7 +102,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "El responsable del tratamiento de tus datos es Lila's Cakes, con los datos de contacto indicados en el aviso legal."
+            "text": "El responsable del tratamiento de tus datos es {legalName}, quien opera bajo el nombre comercial Lila's Cakes, con los datos de contacto indicados en el aviso legal."
           },
           {
             "type": "p",
@@ -140,7 +139,7 @@
           },
           {
             "type": "p",
-            "text": "Derechos: puedes solicitar el acceso, la rectificación, la eliminación, la oposición, la limitación o la portabilidad de tus datos, así como retirar tu consentimiento, escribiendo a lilamalave@gmail.com. Responderemos en un plazo razonable. También puedes acudir a la autoridad competente en materia de protección de datos de tu país."
+            "text": "Derechos: puedes solicitar el acceso, la rectificación, la eliminación, la oposición, la limitación o la portabilidad de tus datos, así como retirar tu consentimiento, escribiendo a {email}. Responderemos en un plazo razonable. También puedes acudir a los tribunales o a la autoridad competente de tu país."
           },
           {
             "type": "p",
@@ -193,6 +192,14 @@
           {
             "type": "p",
             "text": "La información sobre productos, ingredientes, disponibilidad y horarios es orientativa. Los encargos se concretan por WhatsApp o correo electrónico, sujetos a confirmación, disponibilidad y condiciones acordadas."
+          },
+          {
+            "type": "p",
+            "text": "Los precios, la disponibilidad, la entrega o el retiro y los plazos se informan y acuerdan antes de confirmar el pedido."
+          },
+          {
+            "type": "p",
+            "text": "Los productos se elaboran en una cocina doméstica. Si tienes alguna alergia o intolerancia, consúltanos antes de hacer un pedido. No podemos garantizar la ausencia de trazas de alérgenos."
           },
           {
             "type": "p",
@@ -276,7 +283,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Para cualquier duda sobre este documento o sobre tus datos, escríbenos a lilamalave@gmail.com o por WhatsApp al +58 412-1485886."
+            "text": "Para cualquier duda sobre este documento o sobre tus datos, escríbenos a {email} o por WhatsApp al +58 412-1485886."
           },
           {
             "type": "p",
@@ -288,7 +295,7 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "description": "Alta pastelería contemporánea, elaborada en pequeñas tandas en nuestro obrador de Turmero.",
+    "description": "Alta repostería contemporánea, elaborada en pequeñas tandas en nuestra cocina de Turmero.",
     "exploreTitle": "Explorar",
     "exploreHome": "Inicio",
     "explorePhilosophy": "Filosofía",
