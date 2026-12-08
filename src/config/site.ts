@@ -3,7 +3,6 @@ export const siteConfig = {
   tagline: "Pastelería artesanal",
   description:
     "Pastelería artesanal en Turmero, Estado Aragua. Repostería fresca horneada cada día.",
-  development_email: "nolascomalave@hotmail.com",
   email: "lilamalave@gmail.com",
   // WhatsApp del cliente (formato internacional, sin espacios)
   whatsapp: "+584121485886",
@@ -18,7 +17,7 @@ export const siteConfig = {
     country: "VE",
   },
   ogImage:
-    "/og.jpeg",
+    "/og-1200x630.jpeg",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

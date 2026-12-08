@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     robots: {
-      index: true,
+      // Temporal: el documento aún es un borrador visible. Quitar cuando
+      // el abogado apruebe el texto definitivo y actualizar el sitemap.
+      index: false,
       follow: true,
     },
   };
@@ -62,12 +64,12 @@ export default async function LegalPage({ params }: Props) {
             {t("updated")}
           </p>
 
-          <aside
+          {/* <aside
             role="note"
             className="mt-8 border border-line/50 bg-surface/30 p-5 text-[13px] font-light leading-relaxed text-foreground/70"
           >
             {t("draftNotice")}
-          </aside>
+          </aside> */}
 
           <p className="mt-8 text-sm font-light leading-relaxed text-foreground/70">
             {t("intro")}
