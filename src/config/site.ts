@@ -8,8 +8,8 @@ export const siteConfig = {
   whatsapp: "+584121485886",
   // Cuenta real de Instagram del cliente
   instagram: "https://www.instagram.com/lilascakes.20",
-  // TODO: reemplazar por el dominio real de producción
-  url: "https://lilascakes.com",
+  // URL real de producción (Netlify, sin dominio propio)
+  url: "https://lilascakes.netlify.app",
   location: "Turmero, Estado Aragua, Venezuela",
   address: {
     locality: "Turmero",

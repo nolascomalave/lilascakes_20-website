@@ -1,85 +1,87 @@
-# Despliegue en Vercel
+# Despliegue en Netlify
 
-Guía para publicar el sitio sin dominio propio, usando la URL gratuita
-`https://<proyecto>.vercel.app`.
+Guía del sitio publicado sin dominio propio:
+
+**https://lilascakes.netlify.app**
 
 ## Requisitos
 
 - Node.js 20.9 o superior.
 - Repositorio en GitHub: `nolascomalave/lilascakes_20-website`.
-- Cuenta en [Vercel](https://vercel.com).
+- Cuenta en [Netlify](https://www.netlify.com).
 - Access key de Web3Forms creada con el correo que debe recibir las consultas.
 
-## 1. Crear el proyecto
+## 1. Proyecto en Netlify
 
-1. En Vercel: **Add New → Project**.
-2. Importa el repositorio `lilascakes_20-website`.
-3. Configuración:
-   - Framework Preset: **Next.js** (se detecta solo).
-   - Root Directory: `./`.
-   - Build Command: `npm run build`.
-   - Install Command: `npm install`.
-4. No subas `.env.local`; está ignorado por Git.
+El proyecto está conectado al repositorio y Netlify detecta Next.js automáticamente:
+
+- Build command: `npm run build`.
+- Publish directory: `.next`.
+- El adaptador `@netlify/plugin-nextjs` se instala y actualiza solo. **No lo fijes** en `package.json`.
+- La rama de producción es `main`.
+
+Si alguna vez hay que recrearlo:
+
+1. Netlify → **Add new site → Import an existing project**.
+2. Conecta GitHub y selecciona `lilascakes_20-website`.
+3. Netlify propone la configuración de Next.js; acéptala.
+4. Añade la variable de entorno del punto 2.
 
 ## 2. Variable de entorno
 
-En **Project Settings → Environment Variables** añade:
+En **Site configuration → Environment variables**:
 
 ```env
 NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=tu-access-key
 ```
 
-Márcala para **Production**, **Preview** y **Development**.
+Márcala para **Production**, **Deploy Previews** y **Branch deploys**.
 
 - Es una clave pública por diseño: se incluye en el bundle del navegador.
-- Se inyecta en tiempo de build. Si la cambias, hay que **redesplegar**.
-- `EMAIL_PROVIDER` y `CONTACT_EMAIL_TO` ya no se usan.
+- Se inserta en **tiempo de build**. Si la cambias, hay que lanzar un nuevo
+  deploy; no basta con guardar la variable.
+- Después de cambiarla: **Deploys → Trigger deploy → Clear cache and deploy site**.
 
-## 3. Desplegar y fijar la URL real
+## 3. URL de producción
 
-1. Pulsa **Deploy** y espera a que termine.
-2. Copia la URL gratuita, por ejemplo:
-   `https://lilascakes-20.vercel.app`
-3. Edita `src/config/site.ts`:
+La URL vive en `src/config/site.ts`:
 
 ```ts
-url: "https://lilascakes-20.vercel.app",
+url: "https://lilascakes.netlify.app",
 ```
 
-4. Haz commit y push. Vercel volverá a desplegar.
-5. Comprueba:
-   - `/robots.txt` → `Sitemap` y `Host` con la URL nueva.
-   - `/sitemap.xml` → URLs absolutas correctas.
-   - Vista previa de Open Graph con la imagen `og-1200x630.jpeg`.
-
-> Si más adelante compras un dominio, solo cambia `siteConfig.url` y
-> actualiza la access key si hace falta.
+Se usa para canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml` y
+`robots.txt`. Si algún día cambia la URL o se compra un dominio, actualiza
+este valor, haz commit/push y verifica el redeploy.
 
 ## 4. Probar el formulario
 
-1. Abre la URL de producción.
-2. Envía una consulta real desde el formulario.
-3. Revisa la bandeja del correo asociado a la access key y la carpeta de spam.
+1. Abre `https://lilascakes.netlify.app/#contacto`.
+2. Envía una consulta con un correo real.
+3. Revisa la bandeja asociada a la access key y la carpeta de spam.
+
+El formulario envía directamente desde el navegador a Web3Forms; no usa
+Netlify Functions. Verificado en producción: `POST 200`, toast de éxito y
+campos limpios.
 
 La access key actual está creada con un correo de desarrollo. Para que las
 consultas lleguen al cliente, crea una key nueva con su correo y sustitúyela
-en Vercel.
+en Netlify.
 
-### Si Web3Forms falla en `*.vercel.app`
+### Si Web3Forms dejara de aceptar `netlify.app`
 
-Web3Forms puede bloquear subdominios gratuitos. Si el formulario devuelve
-error en producción pero funciona en local:
+El sitio ya funcionó en este subdominio, pero si en el futuro Web3Forms
+bloquea el dominio:
 
 1. Revisa la consola del navegador y la respuesta de `api.web3forms.com`.
-2. Si es un bloqueo de dominio, cambia el adaptador
-   `src/lib/email/web3forms.ts` por Formspree o EmailJS.
+2. Cambia el adaptador `src/lib/email/web3forms.ts` por Formspree o EmailJS.
 3. El formulario y las validaciones no cambian: solo se reemplaza la función
    `sendContactMessage`.
 
 ## 5. Cerrar la página legal
 
-La página `/legal` y `/en/legal` está temporalmente en `noindex` y fuera del
-sitemap para no indexar el aviso de “Versión de prueba”.
+`/legal` y `/en/legal` están en `noindex` y fuera del sitemap para no indexar
+el aviso de “Versión de prueba”.
 
 Antes de publicarla definitivamente:
 
@@ -90,39 +92,60 @@ Antes de publicarla definitivamente:
 4. Actualiza la fecha de `updated`.
 5. En `app/[locale]/legal/page.tsx`, cambia `index: false` por `index: true`.
 6. Vuelve a añadir `/legal` y `/en/legal` en `app/sitemap.ts`.
-7. Redespliega.
+7. Haz commit/push y espera el redeploy.
 
-## 6. Verificación final
+## 6. Plan Free de Netlify
+
+El proyecto está en el plan Free:
+
+- **300 créditos/mes**.
+- Deploy de producción: 15 créditos.
+- Ancho de banda: 20 créditos/GB.
+- Peticiones: 2 créditos/10.000.
+- Si se agotan, **el sitio se pausa** hasta el siguiente ciclo.
+- El badge “Powered by Netlify” se puede desactivar en
+  **Project configuration → General → Powered by Netlify badge**. En este
+  proyecto ya está desactivado.
+- Si el sitio se pausa o necesitas más margen, el plan Personal cuesta
+  $9/mes y ofrece 1.000 créditos.
+
+Revisa el consumo en Netlify → **Usage** después de cada campaña o pico de
+tráfico.
+
+## 7. Verificación final
 
 - [ ] El formulario envía y llega al correo correcto.
 - [ ] El toast de éxito aparece y los campos se limpian.
 - [ ] El toast de error aparece si se fuerza un fallo.
 - [ ] ES/EN y claro/oscuro funcionan.
 - [ ] 390, 768 y 1440 px sin solapamientos.
-- [ ] `/sitemap.xml`, `/robots.txt` y canonical usan la URL de Vercel.
+- [ ] `/sitemap.xml`, `/robots.txt` y canonical usan
+      `https://lilascakes.netlify.app`.
+- [ ] Open Graph usa `https://lilascakes.netlify.app/og-1200x630.jpeg`.
+- [ ] `/legal` y `/en/legal` siguen en `noindex` hasta la revisión.
 - [ ] Lighthouse sin regresiones.
-- [ ] Cabeceras de seguridad presentes:
+
+Cabeceras de seguridad (se aplican desde `next.config.ts`):
 
 ```bash
-curl -I https://<proyecto>.vercel.app
+curl -I https://lilascakes.netlify.app
 ```
 
 Debe incluir `X-Content-Type-Options`, `Referrer-Policy`,
-`Permissions-Policy` y `Strict-Transport-Security`.
+`Permissions-Policy`, `X-Frame-Options` y `Strict-Transport-Security`.
 
-## 7. Rollback
+## 8. Rollback
 
-En Vercel: **Deployments → seleccionar un despliegue anterior → Promote**.
+En Netlify: **Deploys → seleccionar un deploy anterior → Publish deploy**.
 También puedes revertir el commit en Git y volver a desplegar.
 
 ## Notas
 
-- El plan **Hobby** de Vercel está pensado para proyectos personales o no
-  comerciales. Una web de pastelería es comercial; revisa los términos. Si
-  prefieres evitarlo, Netlify o Cloudflare Pages tienen planes gratuitos que
-  permiten uso comercial.
-- El plan gratuito de Web3Forms permite 250 envíos al mes y no incluye
-  restricción por dominio. Si aparece spam, valora hCaptcha o un proveedor
-  con servidor propio.
 - No guardes la access key en el repositorio. En local va en `.env.local`;
-  en producción, en las variables de Vercel.
+  en producción, en las variables de Netlify.
+- `.env.local` y `.netlify` están ignorados por Git.
+- El hero pesa 2.5 MB; Netlify Image CDN lo optimiza, pero conviene reducirlo
+  si se quiere cuidar el ancho de banda del plan Free.
+- El middleware de idioma (`proxy.ts`) corre en Netlify Edge Functions. No
+  usa filesystem ni addons nativos, así que entra dentro de las limitaciones
+  documentadas por Netlify para Node Middleware.
